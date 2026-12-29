@@ -335,6 +335,7 @@
 </head>
 <body>
 <main class="wrap">
+  <a class="home-back" href="index.html" style="display:inline-flex;align-items:center;gap:4px;margin:0 0 8px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--accent-ink);font-size:13px;font-weight:600;line-height:1.4;text-decoration:none;">← 返回主頁</a>
   <p class="updated">更新 2026/12/25</p>
   <h1 class="has-tip">拓荒之地表攻計算&amp;裝備比較<span class="tip-icon" tabindex="0" role="button" aria-label="顯示註解">!</span></h1>
   <p class="sub">選武器、填能力值，即時算表攻，也能比較兩件裝備。</p>
@@ -2716,6 +2717,59 @@
 
   syncWeaponUI(); // 初始武器弓與素質帶入（見上方輸入欄預設值），熟練度 15%
   setGearMode("search");
+})();
+</script>
+<script>
+/* 使用者紀錄：輸入素質／武器／裝備比較欄位存 localStorage，下次進來自動帶入 */
+(function(){
+  var KEY="tuohuang-calc-v1";
+  function fields(){return Array.prototype.slice.call(document.querySelectorAll("input[id],select[id],textarea[id]")).filter(function(el){return el.type!=="search";});}
+  function save(){
+    try{
+      var data={};
+      fields().forEach(function(el){data[el.id]=(el.type==="checkbox"||el.type==="radio")?el.checked:el.value;});
+      data._mode=(document.getElementById("mode-manual").getAttribute("aria-pressed")==="true")?"manual":"search";
+      localStorage.setItem(KEY,JSON.stringify(data));
+    }catch(e){}
+  }
+  function restore(){
+    var data=null;
+    try{data=JSON.parse(localStorage.getItem(KEY)||"null");}catch(e){}
+    if(!data)return;
+    var weapon=document.getElementById("weapon-select");
+    if(weapon&&data["weapon-select"]!=null&&weapon.value!==data["weapon-select"]){
+      weapon.value=data["weapon-select"];
+      if(weapon.value===data["weapon-select"])weapon.dispatchEvent(new Event("change",{bubbles:true}));
+    }
+    fields().forEach(function(el){
+      if(el.id==="weapon-select"||!(el.id in data))return;
+      if(el.type==="checkbox"||el.type==="radio")el.checked=!!data[el.id];
+      else el.value=data[el.id];
+    });
+    if(data._mode==="manual")document.getElementById("mode-manual").click();
+    /* 卷軸模式三選一與勾選項：觸發 change 讓介面同步（只觸發有勾的模式項） */
+    ["ga","gb"].forEach(function(p){
+      ["best","search-on","custom-on"].forEach(function(k){
+        var el=document.getElementById(p+"-"+k);
+        if(el&&el.checked)el.dispatchEvent(new Event("change",{bubbles:true}));
+      });
+      ["hammer","full"].forEach(function(k){
+        var el=document.getElementById(p+"-"+k);
+        if(el)el.dispatchEvent(new Event("change",{bubbles:true}));
+      });
+      var slot=document.getElementById(p+"-slot");
+      var searchOn=document.getElementById(p+"-search-on");
+      if(slot&&!(searchOn&&searchOn.checked))slot.dispatchEvent(new Event("change",{bubbles:true}));
+    });
+    var atk=document.getElementById("in-atk");
+    if(atk)atk.dispatchEvent(new Event("input",{bubbles:true}));
+  }
+  restore();
+  document.addEventListener("input",save);
+  document.addEventListener("change",save);
+  document.addEventListener("click",function(e){
+    if(e.target&&(e.target.id==="mode-manual"||e.target.id==="mode-search"))setTimeout(save,0);
+  });
 })();
 </script>
 <script>fetch("https://countapi.mileshilliard.com/api/v1/hit/tuohuang-gh-calc").catch(function(){});</script>

@@ -128,6 +128,7 @@ section.map{margin:0 0 22px;scroll-margin-top:135px}
 </head>
 <body>
 <div class="wrap">
+  <a class="home-back" href="index.html" style="display:inline-flex;align-items:center;gap:4px;margin:0 0 8px;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--accent-ink);font-size:13px;font-weight:600;line-height:1.4;text-decoration:none;">← 返回主頁</a>
   <div class="topbar">
     <p class="intro"><b>無課版</b>：整套迭代＋210 等裸裝基底（主屬 1116），全部 RED 捲 60% 期望值（四捨五入）、不用黃金鐵鎚，龍項鍊衝龍蛋。</p>
     <span class="updated">更新：2026/12/28</span>
@@ -432,6 +433,24 @@ document.getElementById("maps").addEventListener("click",function(ev){
   if(!was)row.classList.add("picked");
 });
 buildMapTabs();renderMap();
+</script>
+<script>
+/* 使用者紀錄：選的職業／地圖存 localStorage，下次進來自動帶入 */
+(function(){
+  var KEY="tuohuang-wuke-v1";
+  try{
+    var data=JSON.parse(localStorage.getItem(KEY)||"null");
+    if(data){
+      var jobs=Array.prototype.map.call(document.querySelectorAll("#mapTabs button"),function(b){return b.dataset.job;});
+      if(data.job&&jobs.indexOf(data.job)>=0)mapJob=data.job;
+      mapFilter=(typeof data.map==="string"&&data.map)?data.map:null;
+      renderMap();
+    }
+  }catch(e){}
+  document.addEventListener("click",function(){
+    try{localStorage.setItem(KEY,JSON.stringify({job:mapJob,map:mapFilter}));}catch(e){}
+  });
+})();
 </script>
 <script>fetch("https://countapi.mileshilliard.com/api/v1/hit/tuohuang-gh-wuke").catch(function(){});</script>
 </body>
