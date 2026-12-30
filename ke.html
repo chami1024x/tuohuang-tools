@@ -68,7 +68,7 @@ section.map{margin:0 0 22px;scroll-margin-top:135px}
   display:flex;align-items:center;justify-content:center}
 .slot img{max-width:40px;max-height:40px;image-rendering:pixelated}
 .slot{position:relative;cursor:help}
-.slot .tip{display:none;position:absolute;right:calc(100% + 10px);left:auto;top:50%;transform:translateY(-50%);
+.slot .tip{display:none;position:absolute;left:calc(100% + 10px);right:auto;top:50%;transform:translateY(-50%);
   z-index:30;width:max-content;max-width:min(260px,70vw);background:var(--ink);color:var(--bg);
   border-radius:10px;padding:9px 12px;box-shadow:0 6px 20px rgba(0,0,0,.28);pointer-events:none}
 .slot:hover .tip,.slot:focus .tip,.slot:focus-visible .tip{display:block}
@@ -103,7 +103,7 @@ section.map{margin:0 0 22px;scroll-margin-top:135px}
 .altpanel .althint{font-size:12.5px;color:var(--muted);margin-bottom:8px;line-height:1.5}
 .altlist{display:flex;flex-direction:column;gap:6px;overflow-y:auto;overscroll-behavior:contain;
   padding-right:4px;scrollbar-width:thin;scrollbar-gutter:stable}
-.altlist .slot .tip{position:fixed;right:auto;left:0;top:0;transform:translate(-100%,-50%);z-index:50}
+.altlist .slot .tip{position:fixed;right:auto;left:0;top:0;transform:translate(0,-50%);z-index:50}
 .altitem{flex:none;display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);
   border-radius:10px;padding:7px 10px 7px 7px}
 .altitem .slot{width:42px;height:42px}
@@ -271,11 +271,11 @@ function fitAltList(panel){
   for(var i=0;i<4;i++)h+=items[i].offsetHeight;
   list.style.maxHeight=h+"px";
 }
-/* 滾動容器會裁掉絕對定位的素質框，改固定定位貼在圖片左邊 */
+/* 滾動容器會裁掉絕對定位的素質框，改固定定位貼在圖片右邊 */
 function placeAltTip(slot){
   var tip=slot.querySelector(".tip");if(!tip)return;
   var r=slot.getBoundingClientRect();
-  tip.style.left=(r.left-10)+"px";
+  tip.style.left=(r.right+10)+"px";
   tip.style.top=(r.top+r.height/2)+"px";
 }
 function bindAltPanel(panel){
