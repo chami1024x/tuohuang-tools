@@ -109,7 +109,7 @@
       </span>
       <span class="arrow" aria-hidden="true">›</span>
     </a>
-    <a class="option" href="https://tuohuang-gearbook.plucky-yew-6011.chatgpt.site/" target="_blank" rel="noopener">
+    <a class="option" id="gearbook-link" href="https://tuohuang-gearbook.plucky-yew-6011.chatgpt.site/" target="_blank" rel="noopener">
       <span class="icon" aria-hidden="true">📖</span>
       <span class="txt">
         <span class="name">裝備圖鑑</span>
@@ -120,6 +120,7 @@
   </nav>
   <footer>製作：cChuan</footer>
 </main>
-<script>fetch("https://countapi.mileshilliard.com/api/v1/hit/tuohuang-gh-index").catch(function(){});</script>
+<script>fetch("https://countapi.mileshilliard.com/api/v1/hit/tuohuang-gh-index").catch(function(){});
+(function(){var last=0;function hitGearbook(){var now=Date.now();if(now-last<1000)return;last=now;fetch("https://countapi.mileshilliard.com/api/v1/hit/tuohuang-gh-gearbook",{keepalive:true}).catch(function(){});}var link=document.getElementById("gearbook-link");if(link){link.addEventListener("click",hitGearbook);link.addEventListener("auxclick",hitGearbook);}})();</script>
 </body>
 </html>
